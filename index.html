@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMP269 — Ôn thi Công nghệ Phần mềm</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">COMP269</div>
+        <div>
+          <h1>Ôn thi Công nghệ Phần mềm</h1>
+          <div class="exam-chips">
+            <span class="chip chip-primary">Trắc nghiệm: 40 câu / 40 phút / 7đ</span>
+            <span class="chip chip-accent">Tự luận: Kiểm thử / 20 phút / 3đ</span>
+            <span class="chip">Ngân hàng: <strong id="metaTotal">345</strong> câu (Offline)</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Đổi giao diện sáng/tối">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="container nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="quiz" role="tab" aria-selected="true">
+          Trắc nghiệm <span class="tab-count" id="tabQuizCount">345</span>
+        </button>
+        <button class="tab-btn" data-tab="testing" role="tab" aria-selected="false">
+          Tự luận Kiểm thử <span class="tab-count accent">3đ</span>
+        </button>
+        <button class="tab-btn" data-tab="assignments" role="tab" aria-selected="false">
+          Bài tập CST <span class="tab-count">9</span>
+        </button>
+        <button class="tab-btn" data-tab="notebook" role="tab" aria-selected="false">
+          Sổ tay ⭐ &amp; Sai <span class="tab-count warn" id="tabNotebookCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: TRẮC NGHIỆM -->
+    <section id="tab-quiz" class="tab-panel active" role="tabpanel">
+      <div class="toolbar card">
+        <div class="mode-group">
+          <button id="modeStudy" class="btn btn-mode active" type="button">Ôn tập (chấm ngay)</button>
+          <button id="modeTesting" class="btn btn-mode" type="button">⭐ Luyện Kiểm thử (28 câu)</button>
+          <button id="modeExam" class="btn btn-mode" type="button">⏱ Thi thử 40 câu / 40p</button>
+        </div>
+        <div class="filter-row" id="studyFilters">
+          <select id="sectionSelect" aria-label="Lọc theo chương/bài"></select>
+          <input id="searchInput" type="search" placeholder="Tìm nhanh từ khóa (vd: BVA, Dijkstra, RUP, SRP, MIT...)" autocomplete="off">
+          <button id="toggleAllAnswers" class="btn btn-outline" type="button">Hiện tất cả đáp án</button>
+          <button id="resetProgressBtn" class="btn btn-ghost" type="button" title="Xóa trạng thái chọn trong phiên">Đặt lại lựa chọn</button>
+        </div>
+        <div id="examBar" class="exam-bar hidden">
+          <div class="exam-info">
+            <span class="exam-badge">ĐỀ THI THỬ NGẪU NHIÊN</span>
+            <span>Đã trả lời: <strong id="examAnswered">0</strong>/<strong id="examTotal">40</strong></span>
+            <span class="exam-timer" id="examTimer">40:00</span>
+          </div>
+          <div class="exam-actions">
+            <button id="examSubmitBtn" class="btn btn-primary" type="button">Nộp bài &amp; Chấm điểm</button>
+            <button id="examExitBtn" class="btn btn-ghost" type="button">Thoát thi thử</button>
+          </div>
+        </div>
+        <div id="examResultBanner" class="exam-result hidden"></div>
+      </div>
+
+      <div class="stats-line" id="quizStatsLine"></div>
+      <div id="quizList" class="quiz-list"></div>
+    </section>
+
+    <!-- TAB 2: TỰ LUẬN KIỂM THỬ (3Đ) -->
+    <section id="tab-testing" class="tab-panel" role="tabpanel">
+      <div class="card hero-card">
+        <h2>Hướng dẫn Thực hành Kiểm thử Phần mềm (Tự luận 3 điểm · 20 phút)</h2>
+        <p class="muted">Bám sát đúng phương pháp, ký hiệu tag (<span class="tag tag-v">V</span> <span class="tag tag-x">X</span> <span class="tag tag-b">B</span> <span class="tag tag-d">D</span>) và cách trình bày của cô <strong>Nguyễn Thị Thanh Huyền</strong> trong <code>Lecture09-Kiem_thu_phan_mem.pdf</code> cùng đề bài CST <code>id=180935</code>.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>EP — Phân vùng tương đương</h3>
+          <p>Chia miền dữ liệu vào thành các nhóm xử lý giống nhau; mỗi nhóm chọn <strong>1 giá trị đại diện</strong>.</p>
+          <ul class="clean-list">
+            <li><span class="tag tag-v">V</span> <strong>Phân vùng hợp lệ (Valid):</strong> nằm trong miền đặc tả cho phép.</li>
+            <li><span class="tag tag-x">X</span> <strong>Phân vùng không hợp lệ (Invalid):</strong> ngoài miền, sai kiểu, chứa ký tự cấm, thiếu ký tự bắt buộc, để trống.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>BVA — Phân tích giá trị biên</h3>
+          <p>Lỗi hay xảy ra ngay tại biên (<code>&lt;</code> nhầm thành <code>≤</code>).</p>
+          <ul class="clean-list">
+            <li><strong>BVA 2 giá trị:</strong> biên <code>b</code> và giá trị sát biên ngoài (vd <code>[1, 100]</code> → <code>0, 1, 100, 101</code>).</li>
+            <li><strong>BVA 3 giá trị ★ (chuẩn slide cô):</strong> <code>b-1, b, b+1</code> (vd <code>[1, 100]</code> → <code>0, 1, 2, 99, 100, 101</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Trực quan trục số — Phân vùng &amp; Biên 3 giá trị</h3>
+        <div class="axis-block">
+          <div class="axis-title">1. Miền mẫu <code>[1, 100]</code> (số nguyên)</div>
+          <div class="number-line">
+            <div class="zone zone-invalid"><span>&lt; 1 (Invalid)</span><div class="ticks"><em class="t-d">0</em></div></div>
+            <div class="zone zone-valid"><span>1 – 100 (Valid)</span><div class="ticks"><em class="t-b">1</em><em class="t-b">2</em><em class="t-mid">50</em><em class="t-b">99</em><em class="t-b">100</em></div></div>
+            <div class="zone zone-invalid"><span>&gt; 100 (Invalid)</span><div class="ticks"><em class="t-d">101</em></div></div>
+          </div>
+        </div>
+        <div class="axis-block">
+          <div class="axis-title">2. Username: <code>8–64</code> ký tự, không chứa khoảng trắng</div>
+          <div class="number-line">
+            <div class="zone zone-invalid"><span>&lt; 8 ký tự</span><div class="ticks"><em class="t-d">7</em></div></div>
+            <div class="zone zone-valid"><span>8 – 64 ký tự (không dấu cách)</span><div class="ticks"><em class="t-b">8</em><em class="t-b">9</em><em class="t-mid">15</em><em class="t-b">63</em><em class="t-b">64</em></div></div>
+            <div class="zone zone-invalid"><span>&gt; 64 ký tự</span><div class="ticks"><em class="t-d">65</em></div></div>
+          </div>
+        </div>
+        <div class="axis-block">
+          <div class="axis-title">3. Password: <code>≥ 8</code> ký tự (hoa, thường, số, đặc biệt) — chỉ có biên dưới</div>
+          <div class="number-line">
+            <div class="zone zone-invalid"><span>&lt; 8 ký tự</span><div class="ticks"><em class="t-d">7</em></div></div>
+            <div class="zone zone-valid wide"><span>≥ 8 ký tự (đủ 4 loại ký tự)</span><div class="ticks"><em class="t-b">8</em><em class="t-b">9</em><em class="t-mid">12</em></div></div>
+          </div>
+        </div>
+        <div class="legend-row">
+          <span><em class="t-b">n</em> Biên hợp lệ (<span class="tag tag-b">B</span>)</span>
+          <span><em class="t-d">n</em> Biên không hợp lệ (<span class="tag tag-d">D</span>)</span>
+          <span><em class="t-mid">n</em> Giá trị đại diện EP (<span class="tag tag-v">V</span>)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4 bước làm bài thi tự luận (20 phút)</h3>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">Bước 1 · 2p</span>
+            <strong>Đọc kỹ đặc tả</strong>
+            <p>Tách riêng từng trường dữ liệu; gạch chân độ dài, khoảng giá trị, loại ký tự, cấm khoảng trắng, bắt buộc.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Bước 2 · 4p</span>
+            <strong>Chia vùng &amp; tìm biên</strong>
+            <p>Vẽ trục số, xác định vùng hợp lệ / không hợp lệ. Với mỗi biên <code>b</code> lấy BVA 3 giá trị: <code>b-1, b, b+1</code>.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Bước 3 · 5p</span>
+            <strong>Lập Condition Template</strong>
+            <p>Gắn tag <span class="tag tag-v">V</span> (hợp lệ), <span class="tag tag-x">X</span> (không hợp lệ), <span class="tag tag-b">B</span> (biên hợp lệ), <span class="tag tag-d">D</span> (biên lỗi).</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Bước 4 · 9p</span>
+            <strong>Viết Test Case &amp; Data</strong>
+            <p>TC hợp lệ có thể gộp tag; <strong>TC không hợp lệ chỉ vi phạm 1 lỗi duy nhất</strong>. Rà đủ tag ở Bước 3!</p>
+          </div>
+        </div>
+        <div class="callout callout-warn">
+          <strong>3 quy tắc vàng tránh mất điểm:</strong>
+          (1) Test case lỗi (<code>X</code>, <code>D</code>) kiểm tra <strong>từng giá trị lỗi một</strong>, các trường khác giữ hợp lệ.
+          (2) <strong>Không bịa yêu cầu ngoài đặc tả</strong> (vd đề không cấm ký tự đặc biệt ở Username thì không được báo lỗi).
+          (3) Luôn viết <strong>giá trị Test Data cụ thể</strong> và kết quả mong đợi rõ ràng.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Khuôn mẫu (Template) chép thẳng vào giấy thi</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Điều kiện / Trường</th>
+                <th>Phân vùng hợp lệ</th><th>Tag</th>
+                <th>Phân vùng không hợp lệ</th><th>Tag</th>
+                <th>Biên hợp lệ</th><th>Tag</th>
+                <th>Biên không hợp lệ</th><th>Tag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;Tên trường 1&gt;</code></td>
+                <td><code>&lt;miền hợp lệ&gt;</code></td><td><span class="tag tag-v">V1</span></td>
+                <td><code>&lt;nhóm lỗi 1&gt;</code><br><code>&lt;nhóm lỗi 2&gt;</code></td><td><span class="tag tag-x">X1</span><br><span class="tag tag-x">X2</span></td>
+                <td><code>min; min+1</code><br><code>max-1; max</code></td><td><span class="tag tag-b">B1, B2</span><br><span class="tag tag-b">B3, B4</span></td>
+                <td><code>min-1</code><br><code>max+1</code></td><td><span class="tag tag-d">D1</span><br><span class="tag tag-d">D2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap mt-sm">
+          <table>
+            <thead>
+              <tr><th>TC</th><th>Dữ liệu vào (Test Data)</th><th>Kết quả mong đợi</th><th>Tag bao phủ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>TC1</td><td><code>&lt;Trường 1 = V1, Trường 2 = V2&gt;</code></td><td>Hợp lệ / Thành công</td><td><span class="tag tag-v">V1</span> <span class="tag tag-v">V2</span></td></tr>
+              <tr><td>TC2</td><td><code>&lt;Trường 1 = X1, Trường 2 = hợp lệ&gt;</code></td><td>Báo lỗi <code>&lt;lý do cụ thể&gt;</code></td><td><span class="tag tag-x">X1</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Lời giải chuẩn mẫu — Bài CST <code>id=180935</code>: Username &amp; Password</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Điều kiện</th>
+                <th>Phân vùng hợp lệ</th><th>Tag</th>
+                <th>Phân vùng không hợp lệ</th><th>Tag</th>
+                <th>Biên hợp lệ</th><th>Tag</th>
+                <th>Biên không hợp lệ</th><th>Tag</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Username</strong></td>
+                <td><code>8–64</code> ký tự, không chứa khoảng trắng</td>
+                <td><span class="tag tag-v">V1</span></td>
+                <td><code>&lt; 8</code> ký tự<br><code>&gt; 64</code> ký tự<br>Chứa khoảng trắng</td>
+                <td><span class="tag tag-x">X1</span><br><span class="tag tag-x">X2</span><br><span class="tag tag-x">X3</span></td>
+                <td>8; 9 ký tự<br>63; 64 ký tự</td>
+                <td><span class="tag tag-b">B1, B2</span><br><span class="tag tag-b">B3, B4</span></td>
+                <td>7 ký tự<br>65 ký tự</td>
+                <td><span class="tag tag-d">D1</span><br><span class="tag tag-d">D2</span></td>
+              </tr>
+              <tr>
+                <td><strong>Password</strong></td>
+                <td><code>≥ 8</code> ký tự, có chữ hoa, thường, ≥ 1 số, ≥ 1 ký tự đặc biệt</td>
+                <td><span class="tag tag-v">V2</span></td>
+                <td><code>&lt; 8</code> ký tự<br>Thiếu chữ hoa<br>Thiếu chữ thường<br>Thiếu chữ số<br>Thiếu ký tự đặc biệt</td>
+                <td><span class="tag tag-x">X4</span><br><span class="tag tag-x">X5</span><br><span class="tag tag-x">X6</span><br><span class="tag tag-x">X7</span><br><span class="tag tag-x">X8</span></td>
+                <td>8; 9 ký tự</td>
+                <td><span class="tag tag-b">B5, B6</span></td>
+                <td>7 ký tự</td>
+                <td><span class="tag tag-d">D3</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="mt-md">Test Case — Username <em>(giữ Password hợp lệ: <code>Abcdef1!</code>)</em></h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>TC</th><th>Dữ liệu vào</th><th>Độ dài</th><th>Kết quả mong đợi</th><th>Kỹ thuật</th><th>Tag</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>U1</td><td><code>abcdefgh</code></td><td>8</td><td>Hợp lệ</td><td>BVA / EP</td><td><span class="tag tag-v">V1</span> <span class="tag tag-b">B1</span></td></tr>
+              <tr><td>U2</td><td><code>abcdefghi</code></td><td>9</td><td>Hợp lệ</td><td>BVA</td><td><span class="tag tag-v">V1</span> <span class="tag tag-b">B2</span></td></tr>
+              <tr><td>U3</td><td><code>user_chuan_2026</code></td><td>15</td><td>Hợp lệ</td><td>EP</td><td><span class="tag tag-v">V1</span></td></tr>
+              <tr><td>U4</td><td><code>'a' × 63</code></td><td>63</td><td>Hợp lệ</td><td>BVA</td><td><span class="tag tag-v">V1</span> <span class="tag tag-b">B3</span></td></tr>
+              <tr><td>U5</td><td><code>'a' × 64</code></td><td>64</td><td>Hợp lệ</td><td>BVA / EP</td><td><span class="tag tag-v">V1</span> <span class="tag tag-b">B4</span></td></tr>
+              <tr><td>U6</td><td><code>abcdefg</code></td><td>7</td><td>Báo lỗi độ dài (8–64 ký tự)</td><td>BVA / EP</td><td><span class="tag tag-x">X1</span> <span class="tag tag-d">D1</span></td></tr>
+              <tr><td>U7</td><td><code>'a' × 65</code></td><td>65</td><td>Báo lỗi độ dài (8–64 ký tự)</td><td>BVA / EP</td><td><span class="tag tag-x">X2</span> <span class="tag tag-d">D2</span></td></tr>
+              <tr><td>U8</td><td><code>abcd efgh</code></td><td>9</td><td>Báo lỗi chứa khoảng trắng</td><td>EP</td><td><span class="tag tag-x">X3</span></td></tr>
+              <tr><td>U9</td><td><code>""</code> (rỗng)</td><td>0</td><td>Báo lỗi để trống / &lt; 8 ký tự</td><td>EP</td><td><span class="tag tag-x">X1</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="mt-md">Test Case — Password <em>(giữ Username hợp lệ: <code>user_chuan_2026</code>)</em></h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>TC</th><th>Dữ liệu vào</th><th>Đặc điểm</th><th>Kết quả mong đợi</th><th>Kỹ thuật</th><th>Tag</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>P1</td><td><code>Abc1!xy</code></td><td>7 ký tự, đủ 4 loại</td><td>Báo lỗi độ dài (≥ 8 ký tự)</td><td>BVA / EP</td><td><span class="tag tag-x">X4</span> <span class="tag tag-d">D3</span></td></tr>
+              <tr><td>P2</td><td><code>Abcdef1!</code></td><td>8 ký tự, đủ 4 loại</td><td>Hợp lệ</td><td>BVA / EP</td><td><span class="tag tag-v">V2</span> <span class="tag tag-b">B5</span></td></tr>
+              <tr><td>P3</td><td><code>Abcdef12!</code></td><td>9 ký tự, đủ 4 loại</td><td>Hợp lệ</td><td>BVA</td><td><span class="tag tag-v">V2</span> <span class="tag tag-b">B6</span></td></tr>
+              <tr><td>P4</td><td><code>abcdef1!</code></td><td>Thiếu chữ hoa</td><td>Báo lỗi thiếu chữ viết hoa</td><td>EP</td><td><span class="tag tag-x">X5</span></td></tr>
+              <tr><td>P5</td><td><code>ABCDEF1!</code></td><td>Thiếu chữ thường</td><td>Báo lỗi thiếu chữ viết thường</td><td>EP</td><td><span class="tag tag-x">X6</span></td></tr>
+              <tr><td>P6</td><td><code>Abcdefg!</code></td><td>Thiếu chữ số</td><td>Báo lỗi thiếu chữ số</td><td>EP</td><td><span class="tag tag-x">X7</span></td></tr>
+              <tr><td>P7</td><td><code>Abcdefg1</code></td><td>Thiếu ký tự đặc biệt</td><td>Báo lỗi thiếu ký tự đặc biệt</td><td>EP</td><td><span class="tag tag-x">X8</span></td></tr>
+              <tr><td>P8</td><td><code>""</code> (rỗng)</td><td>0 ký tự</td><td>Báo lỗi để trống / &lt; 8 ký tự</td><td>EP</td><td><span class="tag tag-x">X4</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="card">
+        <summary><strong>Tham khảo thêm 2 ví dụ chuẩn trong Slide (phòng thi hay ra biến thể)</strong></summary>
+        <div class="details-body">
+          <h4>Ví dụ A — Lãi suất ngân hàng (số thực 2 chữ số thập phân, slide 33)</h4>
+          <p><code>0–100$</code>: 3% · <code>&gt; 100$ đến &lt; 1000$</code>: 5% · <code>≥ 1000$</code>: 7%</p>
+          <ul class="clean-list">
+            <li><strong>EP:</strong> <code>-0.44</code> (lỗi) · <code>55.00</code> (3%) · <code>777.50</code> (5%) · <code>1200.00</code> (7%)</li>
+            <li><strong>BVA (bước 0.01):</strong> <code>-0.01, 0.00, 0.01</code> · <code>99.99, 100.00, 100.01, 100.02</code> · <code>999.98, 999.99, 1000.00, 1000.01</code></li>
+          </ul>
+          <h4 class="mt-md">Ví dụ B — Form vay tiền (slide 34–39)</h4>
+          <ul class="clean-list">
+            <li><strong>Customer Name</strong> (<code>2–64</code> ký tự <code>A-Z, a-z, space, -, '</code>): biên hợp lệ <code>2, 3, 63, 64</code>; biên lỗi <code>1, 65</code>; vùng lỗi thêm: ký tự không hợp lệ.</li>
+            <li><strong>Account number</strong> (<code>6</code> chữ số, đầu ≠ 0): biên hợp lệ <code>100000, 100001, 999998, 999999</code>; biên lỗi <code>99999, 1000000</code>; vùng lỗi thêm: đầu = 0, không phải chữ số.</li>
+            <li><strong>Loan amount</strong> (<code>500–9000</code>): biên hợp lệ <code>500, 501, 8999, 9000</code>; biên lỗi <code>499, 9001</code>; vùng lỗi thêm: <code>0</code>, không phải số, <code>null</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 3: BÀI TẬP CST -->
+    <section id="tab-assignments" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Trạng thái 9 bài tập trên CST (<code>[26-27-1] COMP269</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Bài</th><th>ID</th><th>Tên bài tập</th><th>Trạng thái</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bài 2</td><td><code>180906</code></td><td>Bài tập tại lớp (14/9): Tìm hiểu về các mô hình phát triển phần mềm</td><td><span class="status status-ok">Đã nộp (Nhóm 11.2.pdf)</span></td></tr>
+              <tr><td>Bài 3</td><td><code>180914</code></td><td>Bài tập 1: Thu thập yêu cầu (Website quản lý CLB)</td><td><span class="status status-ok">Hoàn thành</span></td></tr>
+              <tr><td>Bài 3</td><td><code>180915</code></td><td>Bài tập 2: Đặc tả minh họa 1 yêu cầu (Website quản lý CLB)</td><td><span class="status status-ok">Hoàn thành</span></td></tr>
+              <tr><td>Bài 4</td><td><code>180917</code></td><td>Bài tập 1: Biểu đồ phân rã chức năng hệ thống quản lý CLB</td><td><span class="status status-ok">Hoàn thành</span></td></tr>
+              <tr><td>Bài 4</td><td><code>180918</code></td><td>Bài tập 2: Biểu đồ luồng dữ liệu (Ngữ cảnh, DFD mức 1, 2)</td><td><span class="status status-ok">Hoàn thành</span></td></tr>
+              <tr><td>Bài 5</td><td><code>180925</code></td><td>Bài tập: Tìm hiểu về kiến trúc hệ thống</td><td><span class="status status-ok">Hoàn thành</span></td></tr>
+              <tr><td>Bài 5</td><td><code>184182</code></td><td>Xây dựng sitemap và các màn hình chi tiết của một chức năng</td><td><span class="status status-ok">Đã nộp (Master Schedule)</span></td></tr>
+              <tr class="row-alert"><td><strong>Bài 7</strong></td><td><code>180935</code></td><td><strong>Thiết kế test case &amp; test data sử dụng EP và BVA</strong></td><td><span class="status status-miss">Chưa nộp (quá hạn)</span></td></tr>
+              <tr class="row-alert"><td><strong>Bài 8</strong></td><td><code>184492</code></td><td><strong>Vẽ sơ đồ tư duy về các loại bảo trì và các nhân tố bảo trì</strong></td><td><span class="status status-miss">Chưa nộp (quá hạn)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted mt-sm">Lời giải đầy đủ của <strong>Bài 7 (<code>180935</code>)</strong> nằm ngay ở tab <strong>Tự luận Kiểm thử (3đ)</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Sơ đồ tư duy — Bài 8 (<code>184492</code>): Bảo trì Phần mềm</h3>
+        <div class="mindmap">
+          <div class="mm-root">Bảo trì Phần mềm</div>
+          <div class="mm-branches">
+            <div class="mm-col mm-blue">
+              <div class="mm-head">Các loại bảo trì (4 loại)</div>
+              <div class="mm-node"><strong>Corrective (Sửa lỗi)</strong><span>Sửa bug sau bàn giao (vd: tính sai điểm, crash khi lưu)</span></div>
+              <div class="mm-node"><strong>Adaptive (Thích nghi)</strong><span>Chỉnh theo môi trường mới (OS, trình duyệt, CSDL, luật mới)</span></div>
+              <div class="mm-node"><strong>Perfective (Hoàn thiện)</strong><span>Thêm tính năng, cải thiện hiệu năng/UX (chiếm chi phí lớn nhất)</span></div>
+              <div class="mm-node"><strong>Preventive (Phòng ngừa)</strong><span>Refactor, tối ưu, nâng cấp thư viện để giảm lỗi tương lai</span></div>
+            </div>
+            <div class="mm-col mm-green">
+              <div class="mm-head">Các nhân tố ảnh hưởng</div>
+              <div class="mm-node"><strong>Nhân tố kỹ thuật</strong><span>Cấu trúc mã nguồn, ngôn ngữ, công cụ, phụ thuộc môi trường</span></div>
+              <div class="mm-node"><strong>Nhân tố tài liệu</strong><span>Đặc tả yêu cầu/thiết kế, comment mã, hướng dẫn sử dụng</span></div>
+              <div class="mm-node"><strong>Con người &amp; tổ chức</strong><span>Ổn định nhân sự, trình độ đội bảo trì, quản lý thay đổi</span></div>
+              <div class="mm-node"><strong>Nhân tố sản phẩm</strong><span>Tuổi đời, quy mô hệ thống, tần suất thay đổi nghiệp vụ</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Bảng nhớ nhanh 4 loại bảo trì (hay ra trắc nghiệm)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Loại bảo trì</th><th>Mục tiêu chính</th><th>Từ khóa nhận diện trong đề</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Corrective</strong> (Sửa lỗi)</td><td>Khắc phục lỗi phát sinh khi vận hành</td><td>lỗi, bug, sai lệch, sự cố</td></tr>
+              <tr><td><strong>Adaptive</strong> (Thích nghi)</td><td>Thay đổi theo môi trường vận hành</td><td>HĐH mới, phần cứng mới, quy định mới, CSDL mới</td></tr>
+              <tr><td><strong>Perfective</strong> (Hoàn thiện)</td><td>Cải tiến &amp; thêm chức năng mới</td><td>tính năng mới, tăng tốc độ, cải thiện giao diện/hiệu năng</td></tr>
+              <tr><td><strong>Preventive</strong> (Phòng ngừa)</td><td>Nâng cao khả năng bảo trì lâu dài</td><td>tái cấu trúc, refactor, ngăn lỗi tương lai, nợ kỹ thuật</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SỔ TAY ⭐ & CÂU SAI -->
+    <section id="tab-notebook" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="notebook-head">
+          <div>
+            <h2>Sổ tay ôn lại (lưu tự động trên trình duyệt)</h2>
+            <p class="muted">Mọi câu bạn đánh dấu <strong>⭐</strong> hoặc chọn <strong>sai</strong> sẽ được lưu tại đây để luyện lại trước giờ thi.</p>
+          </div>
+          <div class="notebook-actions">
+            <button id="nbFilterAll" class="btn btn-mode active" type="button">Tất cả</button>
+            <button id="nbFilterStar" class="btn btn-mode" type="button">Chỉ ⭐ Đánh dấu</button>
+            <button id="nbFilterWrong" class="btn btn-mode" type="button">Chỉ câu sai</button>
+            <button id="nbClearBtn" class="btn btn-ghost" type="button">Xóa sổ tay</button>
+          </div>
+        </div>
+      </div>
+      <div id="notebookList" class="quiz-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      Tài liệu ôn thi offline <strong>COMP269 — Công nghệ Phần mềm</strong> · Tổng hợp từ CST HNUE, 2 video quay màn hình Bài 6–7, <code>Lecture08</code>, <code>Lecture09</code> và <code>Trắc-nghiệm-1.docx</code>.
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
