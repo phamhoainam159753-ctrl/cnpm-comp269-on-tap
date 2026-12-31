@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMP269 — Hướng dẫn Tự luận Kiểm thử (EP &amp; BVA)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">EP · BVA</div>
+        <div>
+          <h1>Hướng dẫn Tự luận Kiểm thử Phần mềm</h1>
+          <div class="exam-chips">
+            <span class="chip chip-accent">Tự luận cuối kỳ: 20 phút · 3 điểm</span>
+            <span class="chip chip-primary">Bám sát bố cục đề &amp; Lecture09 cô Huyền</span>
+            <span class="chip">Offline 100%</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions essay-actions">
+        <a class="btn btn-outline" href="index.html">← 345 câu Trắc nghiệm</a>
+        <button id="toggleAllSolutions" class="btn btn-ghost" type="button">Hiện tất cả đáp án</button>
+        <button id="printBtn" class="btn btn-ghost" type="button">🖨 In tờ ôn nhanh</button>
+        <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Đổi giao diện sáng/tối">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- PHẦN A: 4 NGUYÊN TẮC VÀNG -->
+    <section class="card hero-card">
+      <h2>A. 4 kiến thức cốt lõi (đọc 30 giây là nắm chắc)</h2>
+      <div class="steps-grid mt-sm">
+        <div class="step-box">
+          <span class="step-num">1 · EP</span>
+          <strong>Phân vùng tương đương</strong>
+          <p>Chia miền đầu vào thành các nhóm xử lý giống nhau (<span class="tag tag-v">V</span> hợp lệ / <span class="tag tag-x">X</span> lỗi). Mỗi nhóm chỉ chọn <strong>1 giá trị đại diện</strong>.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2 · BVA 3 giá trị ★</span>
+          <strong>Phân tích giá trị biên</strong>
+          <p>Thấy mốc biên <code>b</code> thì lấy bộ 3: <code>b-1, b, b+1</code>. Có 2 biên <code>[min, max]</code> lấy 6 số; chỉ có biên dưới lấy 3 số.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3 · Quy tắc vàng</span>
+          <strong>1 lỗi / 1 Test Case</strong>
+          <p>TC lỗi (<span class="tag tag-x">X</span>, <span class="tag tag-d">D</span>) chỉ được sai <strong>đúng 1 điều kiện</strong>; các điều kiện &amp; trường khác phải giữ hợp lệ.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">4 · Bám đặc tả</span>
+          <strong>Không bịa yêu cầu</strong>
+          <p>Đề không cấm ký tự đặc biệt ở Username thì không tự coi là lỗi. Luôn ghi <strong>Test Data cụ thể</strong> và kết quả mong đợi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN B: BÀI MẪU 1 — ĐĂNG KÝ TÀI KHOẢN (ĐÚNG BỐ CỤC ẢNH) -->
+    <section class="card">
+      <div class="section-head-row">
+        <div>
+          <span class="q-badge-test">BÀI MẪU 1 · TRỌNG TÂM</span>
+          <h2 class="mt-sm">Bài kiểm thử đăng ký tài khoản (Username &amp; Password)</h2>
+        </div>
+      </div>
+      <div class="spec-box">
+        <strong>Đặc tả đề bài (CST <code>id=180935</code> / Slide 40):</strong>
+        <ul class="clean-list">
+          <li><strong>Username:</strong> dài <code>8–64</code> ký tự, <strong>không chứa khoảng trắng</strong>.</li>
+          <li><strong>Password:</strong> ít nhất <code>8</code> ký tự, gồm <strong>chữ viết hoa</strong>, <strong>chữ viết thường</strong>, ít nhất <strong>1 chữ số</strong>, ít nhất <strong>1 ký tự đặc biệt</strong>.</li>
+        </ul>
+      </div>
+      <p class="muted mt-sm"><em>Mẹo mở bài ăn điểm:</em> Ghi 1 câu trước khi lập bảng — "Khi kiểm thử từng trường, trường còn lại luôn giữ giá trị hợp lệ cố định (Username = <code>nam_hnue_2026</code>, Password = <code>Abcdef1!</code>)."</p>
+
+      <!-- MỤC 1: EP -->
+      <h3 class="essay-h3">1. Kỹ thuật phân vùng tương đương (EP)</h3>
+
+      <!-- 1.1 USERNAME -->
+      <div class="sub-block">
+        <h4>1.1. Trường <code>Username</code></h4>
+
+        <div class="step-label">• Vẽ trục điều kiện</div>
+        <div class="cond-axis">
+          <div class="axis-row">
+            <span class="axis-name">Độ dài:</span>
+            <div class="axis-track">
+              <span class="seg seg-bad">&lt; 8 ký tự</span>
+              <span class="seg seg-ok">8 ———————— 64 ký tự</span>
+              <span class="seg seg-bad">&gt; 64 ký tự</span>
+            </div>
+          </div>
+          <div class="axis-row">
+            <span class="axis-name">Khoảng trắng:</span>
+            <div class="axis-track">
+              <span class="seg seg-ok">Không chứa khoảng trắng</span>
+              <span class="seg seg-bad">Có chứa khoảng trắng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-label mt-sm">• Vẽ phân vùng tương đương</div>
+        <div class="part-grid">
+          <div class="part-box part-bad"><span class="tag tag-x">X1</span><strong>Không hợp lệ</strong><span>Độ dài &lt; 8 ký tự</span></div>
+          <div class="part-box part-ok"><span class="tag tag-v">V1</span><strong>Hợp lệ</strong><span>8–64 ký tự, không chứa khoảng trắng</span></div>
+          <div class="part-box part-bad"><span class="tag tag-x">X2</span><strong>Không hợp lệ</strong><span>Độ dài &gt; 64 ký tự</span></div>
+          <div class="part-box part-bad part-span"><span class="tag tag-x">X3</span><strong>Không hợp lệ</strong><span>Có chứa khoảng trắng (dù độ dài nằm trong 8–64 ký tự)</span></div>
+        </div>
+
+        <div class="step-label mt-sm">• Lập bảng EP (mỗi phân vùng chọn 1 giá trị đại diện)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>TC</th><th>Tag</th><th>Phân vùng</th><th>Dữ liệu kiểm thử (Test Data)</th><th>Kết quả mong đợi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>EP-U1</td><td><span class="tag tag-v">V1</span></td><td>Hợp lệ (8–64 ký tự, không dấu cách)</td><td><code>nam_hnue_2026</code> (13 ký tự)</td><td>Hợp lệ</td></tr>
+              <tr><td>EP-U2</td><td><span class="tag tag-x">X1</span></td><td>Không hợp lệ (&lt; 8 ký tự)</td><td><code>nam12</code> (5 ký tự)</td><td>Báo lỗi độ dài (8–64 ký tự)</td></tr>
+              <tr><td>EP-U3</td><td><span class="tag tag-x">X2</span></td><td>Không hợp lệ (&gt; 64 ký tự)</td><td><code>'a' × 70</code> (70 ký tự)</td><td>Báo lỗi độ dài (8–64 ký tự)</td></tr>
+              <tr><td>EP-U4</td><td><span class="tag tag-x">X3</span></td><td>Không hợp lệ (có khoảng trắng)</td><td><code>nam hnue 2026</code> (13 ký tự)</td><td>Báo lỗi không được chứa khoảng trắng</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.2 PASSWORD -->
+      <div class="sub-block mt-md">
+        <h4>1.2. Trường <code>Password</code></h4>
+
+        <div class="step-label">• Vẽ trục điều kiện</div>
+        <div class="cond-axis">
+          <div class="axis-row">
+            <span class="axis-name">Độ dài:</span>
+            <div class="axis-track">
+              <span class="seg seg-bad">&lt; 8 ký tự</span>
+              <span class="seg seg-ok wide">≥ 8 ký tự (không giới hạn max)</span>
+            </div>
+          </div>
+          <div class="axis-row">
+            <span class="axis-name">Thành phần:</span>
+            <div class="axis-track">
+              <span class="seg seg-ok">Đủ 4 loại: Hoa · Thường · Số · Đặc biệt</span>
+              <span class="seg seg-bad">Thiếu 1 trong 4 loại ký tự</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-label mt-sm">• Vẽ phân vùng tương đương</div>
+        <div class="part-grid part-grid-3">
+          <div class="part-box part-ok"><span class="tag tag-v">V2</span><strong>Hợp lệ</strong><span>≥ 8 ký tự, đủ 4 loại</span></div>
+          <div class="part-box part-bad"><span class="tag tag-x">X4</span><strong>Không hợp lệ</strong><span>&lt; 8 ký tự (dù đủ 4 loại)</span></div>
+          <div class="part-box part-bad"><span class="tag tag-x">X5</span><strong>Không hợp lệ</strong><span>≥ 8 ký tự, thiếu chữ hoa</span></div>
+          <div class="part-box part-bad"><span class="tag tag-x">X6</span><strong>Không hợp lệ</strong><span>≥ 8 ký tự, thiếu chữ thường</span></div>
+          <div class="part-box part-bad"><span class="tag tag-x">X7</span><strong>Không hợp lệ</strong><span>≥ 8 ký tự, thiếu chữ số</span></div>
+          <div class="part-box part-bad"><span class="tag tag-x">X8</span><strong>Không hợp lệ</strong><span>≥ 8 ký tự, thiếu ký tự đặc biệt</span></div>
+        </div>
+
+        <div class="step-label mt-sm">• Lập bảng EP (mỗi TC lỗi chỉ thiếu ĐÚNG 1 điều kiện)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>TC</th><th>Tag</th><th>Phân vùng</th><th>Dữ liệu kiểm thử (Test Data)</th><th>Kết quả mong đợi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>EP-P1</td><td><span class="tag tag-v">V2</span></td><td>Hợp lệ (≥ 8 ký tự, đủ 4 loại)</td><td><code>Abcdef123!</code> (10 ký tự)</td><td>Hợp lệ</td></tr>
+              <tr><td>EP-P2</td><td><span class="tag tag-x">X4</span></td><td>Không hợp lệ (&lt; 8 ký tự)</td><td><code>Ab1!x</code> (5 ký tự, đủ 4 loại)</td><td>Báo lỗi độ dài (≥ 8 ký tự)</td></tr>
+              <tr><td>EP-P3</td><td><span class="tag tag-x">X5</span></td><td>Không hợp lệ (thiếu chữ hoa)</td><td><code>abcdef12!</code> (9 ký tự)</td><td>Báo lỗi thiếu chữ viết hoa</td></tr>
+              <tr><td>EP-P4</td><td><span class="tag tag-x">X6</span></td><td>Không hợp lệ (thiếu chữ thường)</td><td><code>ABCDEF12!</code> (9 ký tự)</td><td>Báo lỗi thiếu chữ viết thường</td></tr>
+              <tr><td>EP-P5</td><td><span class="tag tag-x">X7</span></td><td>Không hợp lệ (thiếu chữ số)</td><td><code>Abcdefgh!</code> (9 ký tự)</td><td>Báo lỗi thiếu chữ số</td></tr>
+              <tr><td>EP-P6</td><td><span class="tag tag-x">X8</span></td><td>Không hợp lệ (thiếu ký tự đặc biệt)</td><td><code>Abcdefg12</code> (9 ký tự)</td><td>Báo lỗi thiếu ký tự đặc biệt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MỤC 2: BVA -->
+      <h3 class="essay-h3 mt-md">2. Kỹ thuật phân tích giá trị biên (BVA — 3 giá trị ★)</h3>
+      <p class="muted">Chỉ áp dụng BVA cho các điều kiện có <strong>mốc số / độ dài</strong> (không áp dụng cho "có khoảng trắng" hay "thiếu chữ hoa").</p>
+
+      <!-- 2.1 USERNAME BVA -->
+      <div class="sub-block">
+        <h4>2.1. Trường <code>Username</code> (<code>8–64</code> ký tự)</h4>
+        <div class="step-label">• Xác định giá trị biên</div>
+        <div class="number-line mt-sm">
+          <div class="zone zone-invalid"><span>Dưới min</span><div class="ticks"><em class="t-d">7</em></div></div>
+          <div class="zone zone-valid"><span>Hợp lệ (8 – 64 ký tự)</span><div class="ticks"><em class="t-b">8</em><em class="t-b">9</em><em class="t-mid">…</em><em class="t-b">63</em><em class="t-b">64</em></div></div>
+          <div class="zone zone-invalid"><span>Trên max</span><div class="ticks"><em class="t-d">65</em></div></div>
+        </div>
+        <div class="legend-row mt-sm">
+          <span><em class="t-b">n</em> Biên hợp lệ (<span class="tag tag-b">B</span>): <strong>8, 9, 63, 64</strong></span>
+          <span><em class="t-d">n</em> Biên không hợp lệ (<span class="tag tag-d">D</span>): <strong>7, 65</strong></span>
+        </div>
+
+        <div class="step-label mt-sm">• Lập bảng BVA</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>TC</th><th>Tag</th><th>Mốc biên</th><th>Dữ liệu kiểm thử (Test Data)</th><th>Kết quả mong đợi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BVA-U1</td><td><span class="tag tag-d">D1</span></td><td><code>7</code> (min − 1)</td><td><code>abcdefg</code> (7 ký tự)</td><td>Báo lỗi độ dài</td></tr>
+              <tr><td>BVA-U2</td><td><span class="tag tag-b">B1</span></td><td><code>8</code> (tại min)</td><td><code>abcdefgh</code> (8 ký tự)</td><td>Hợp lệ</td></tr>
+              <tr><td>BVA-U3</td><td><span class="tag tag-b">B2</span></td><td><code>9</code> (min + 1)</td><td><code>abcdefghi</code> (9 ký tự)</td><td>Hợp lệ</td></tr>
+              <tr><td>BVA-U4</td><td><span class="tag tag-b">B3</span></td><td><code>63</code> (max − 1)</td><td><code>'a' × 63</code> (63 ký tự)</td><td>Hợp lệ</td></tr>
+              <tr><td>BVA-U5</td><td><span class="tag tag-b">B4</span></td><td><code>64</code> (tại max)</td><td><code>'a' × 64</code> (64 ký tự)</td><td>Hợp lệ</td></tr>
+              <tr><td>BVA-U6</td><td><span class="tag tag-d">D2</span></td><td><code>65</code> (max + 1)</td><td><code>'a' × 65</code> (65 ký tự)</td><td>Báo lỗi độ dài</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2.2 PASSWORD BVA -->
+      <div class="sub-block mt-md">
+        <h4>2.2. Trường <code>Password</code> (<code>≥ 8</code> ký tự, đủ 4 loại)</h4>
+        <div class="step-label">• Xác định giá trị biên</div>
+        <div class="number-line mt-sm">
+          <div class="zone zone-invalid"><span>Dưới min</span><div class="ticks"><em class="t-d">7</em></div></div>
+          <div class="zone zone-valid wide"><span>Hợp lệ (≥ 8 ký tự, không có biên trên)</span><div class="ticks"><em class="t-b">8</em><em class="t-b">9</em><em class="t-mid">…</em></div></div>
+        </div>
+        <div class="legend-row mt-sm">
+          <span><em class="t-b">n</em> Biên hợp lệ (<span class="tag tag-b">B</span>): <strong>8, 9</strong></span>
+          <span><em class="t-d">n</em> Biên không hợp lệ (<span class="tag tag-d">D</span>): <strong>7</strong></span>
+        </div>
+
+        <div class="step-label mt-sm">• Lập bảng BVA <em>(mọi chuỗi đều đủ cả 4 loại ký tự!)</em></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>TC</th><th>Tag</th><th>Mốc biên</th><th>Dữ liệu kiểm thử (Test Data)</th><th>Kết quả mong đợi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BVA-P1</td><td><span class="tag tag-d">D3</span></td><td><code>7</code> (min − 1)</td><td><code>Abc1!xy</code> (7 ký tự, đủ 4 loại)</td><td>Báo lỗi độ dài</td></tr>
+              <tr><td>BVA-P2</td><td><span class="tag tag-b">B5</span></td><td><code>8</code> (tại min)</td><td><code>Abcdef1!</code> (8 ký tự, đủ 4 loại)</td><td>Hợp lệ</td></tr>
+              <tr><td>BVA-P3</td><td><span class="tag tag-b">B6</span></td><td><code>9</code> (min + 1)</td><td><code>Abcdef12!</code> (9 ký tự, đủ 4 loại)</td><td>Hợp lệ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="inner-details mt-md">
+        <summary><strong>Xem thêm: Cách gộp bảng Condition Template (khi đề yêu cầu gộp EP + BVA)</strong></summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Điều kiện</th><th>Phân vùng hợp lệ</th><th>Tag</th><th>Phân vùng không hợp lệ</th><th>Tag</th>
+                  <th>Biên hợp lệ</th><th>Tag</th><th>Biên không hợp lệ</th><th>Tag</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Username</strong></td><td><code>8–64</code> ký tự, không dấu cách</td><td><span class="tag tag-v">V1</span></td>
+                  <td><code>&lt;8</code>; <code>&gt;64</code>; có khoảng trắng</td><td><span class="tag tag-x">X1–X3</span></td>
+                  <td><code>8, 9, 63, 64</code></td><td><span class="tag tag-b">B1–B4</span></td>
+                  <td><code>7, 65</code></td><td><span class="tag tag-d">D1, D2</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Password</strong></td><td><code>≥8</code> ký tự, đủ 4 loại</td><td><span class="tag tag-v">V2</span></td>
+                  <td><code>&lt;8</code>; thiếu hoa/thường/số/đặc biệt</td><td><span class="tag tag-x">X4–X8</span></td>
+                  <td><code>8, 9</code></td><td><span class="tag tag-b">B5, B6</span></td>
+                  <td><code>7</code></td><td><span class="tag tag-d">D3</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- PHẦN C: 2 BÀI MẪU BIẾN THỂ -->
+    <section class="card">
+      <h2>C. 2 bài mẫu biến thể hay ra đề (bấm để xem lời giải)</h2>
+
+      <article class="sample-card">
+        <div class="sample-head">
+          <div>
+            <span class="q-num">BÀI MẪU 2 · SỐ THẬP PHÂN</span>
+            <h3 class="mt-sm">Tính lãi suất ngân hàng theo số dư (Slide 33)</h3>
+            <p class="muted">Số dư âm: không hợp lệ · <code>0.00 – 100.00$</code>: lãi 3% · <code>&gt;100.00$ đến &lt;1000.00$</code>: lãi 5% · <code>≥1000.00$</code>: lãi 7%. <em>(Bước biên là <strong>0.01</strong>!)</em></p>
+          </div>
+          <button class="btn btn-outline toggle-sol" type="button" data-target="sol-bank">Xem lời giải</button>
+        </div>
+        <div id="sol-bank" class="sol-body hidden">
+          <div class="number-line mt-sm">
+            <div class="zone zone-invalid"><span>Lỗi</span><div class="ticks"><em class="t-d">-0.01</em><em class="t-mid">-0.44</em></div></div>
+            <div class="zone zone-valid"><span>Lãi 3%</span><div class="ticks"><em class="t-b">0.00</em><em class="t-mid">55.00</em><em class="t-b">100.00</em></div></div>
+            <div class="zone zone-valid"><span>Lãi 5%</span><div class="ticks"><em class="t-b">100.01</em><em class="t-mid">777.50</em><em class="t-b">999.99</em></div></div>
+            <div class="zone zone-valid"><span>Lãi 7%</span><div class="ticks"><em class="t-b">1000.00</em><em class="t-mid">1200.00</em></div></div>
+          </div>
+          <ul class="clean-list mt-sm">
+            <li><strong>EP (4 giá trị đại diện):</strong> <code>-0.44</code> (lỗi) · <code>55.00</code> (3%) · <code>777.50</code> (5%) · <code>1200.00</code> (7%).</li>
+            <li><strong>BVA (bước <code>0.01</code>):</strong>
+              Biên <code>0.00</code>: <code>-0.01, 0.00, 0.01</code> ·
+              Biên <code>100.00 / 100.01</code>: <code>99.99, 100.00, 100.01, 100.02</code> ·
+              Biên <code>999.99 / 1000.00</code>: <code>999.98, 999.99, 1000.00, 1000.01</code>.
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sample-card mt-sm">
+        <div class="sample-head">
+          <div>
+            <span class="q-num">BÀI MẪU 3 · NHIỀU TRƯỜNG</span>
+            <h3 class="mt-sm">Form vay tiền (Slide 34–39)</h3>
+            <p class="muted"><code>Customer Name</code>: 2–64 ký tự (<code>A–Z, a–z, space, -, '</code>) · <code>Account Number</code>: 6 chữ số, đầu ≠ 0 · <code>Loan Amount</code>: <code>500–9000</code>.</p>
+          </div>
+          <button class="btn btn-outline toggle-sol" type="button" data-target="sol-loan">Xem lời giải</button>
+        </div>
+        <div id="sol-loan" class="sol-body hidden">
+          <div class="table-wrap mt-sm">
+            <table>
+              <thead>
+                <tr><th>Trường</th><th>Vùng hợp lệ</th><th>Vùng không hợp lệ</th><th>Biên hợp lệ (<span class="tag tag-b">B</span>)</th><th>Biên lỗi (<span class="tag tag-d">D</span>)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Customer Name</strong></td><td>2–64 ký tự hợp lệ</td><td>&lt;2; &gt;64; ký tự ngoài danh sách</td><td>2, 3, 63, 64 ký tự</td><td>1, 65 ký tự</td></tr>
+                <tr><td><strong>Account Number</strong></td><td>6 chữ số, số đầu ≠ 0</td><td>&lt;6 số; &gt;6 số; số đầu = 0; không phải số</td><td>100000, 100001, 999998, 999999</td><td>99999, 1000000</td></tr>
+                <tr><td><strong>Loan Amount</strong></td><td>500 – 9000</td><td>&lt;500; &gt;9000; 0; không phải số; null</td><td>500, 501, 8999, 9000</td><td>499, 9001</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PHẦN D: 3 ĐỀ MINI TỰ LUYỆN -->
+    <section class="card">
+      <h2>D. Tự luyện nhanh 3 đề mini (nhẩm ra giấy rồi bấm xem đáp án)</h2>
+      <div class="mini-grid">
+        <div class="mini-card">
+          <span class="chip chip-primary">Mini 1</span>
+          <h4>Số tín chỉ đăng ký</h4>
+          <p class="muted">Số nguyên từ <code>3</code> đến <code>21</code> tín chỉ.</p>
+          <button class="btn btn-outline toggle-sol" type="button" data-target="sol-m1">Xem đáp án</button>
+          <div id="sol-m1" class="sol-body hidden">
+            <p><strong>EP:</strong> <code>1</code> (lỗi &lt;3) · <code>12</code> (hợp lệ) · <code>25</code> (lỗi &gt;21) · <code>"abc"</code> / <code>10.5</code> (sai kiểu).</p>
+            <p><strong>BVA 3 giá trị:</strong> <code>2, 3, 4, 20, 21, 22</code>.</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <span class="chip chip-primary">Mini 2</span>
+          <h4>Mã giảm giá</h4>
+          <p class="muted">Dài <code>5–10</code> ký tự, chỉ gồm chữ cái và số.</p>
+          <button class="btn btn-outline toggle-sol" type="button" data-target="sol-m2">Xem đáp án</button>
+          <div id="sol-m2" class="sol-body hidden">
+            <p><strong>EP:</strong> <code>AB12</code> (&lt;5) · <code>SALE2026</code> (hợp lệ) · <code>SALE2026PROX</code> (&gt;10) · <code>SALE@1</code> (ký tự đặc biệt).</p>
+            <p><strong>BVA 3 giá trị:</strong> <code>4, 5, 6, 9, 10, 11</code> ký tự.</p>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <span class="chip chip-primary">Mini 3</span>
+          <h4>Tuổi đăng ký thi bằng lái</h4>
+          <p class="muted">Số nguyên từ <code>18</code> đến <code>60</code> tuổi.</p>
+          <button class="btn btn-outline toggle-sol" type="button" data-target="sol-m3">Xem đáp án</button>
+          <div id="sol-m3" class="sol-body hidden">
+            <p><strong>EP:</strong> <code>10</code> (&lt;18) · <code>25</code> (hợp lệ) · <code>70</code> (&gt;60) · <code>-5</code> / <code>"hai mươi"</code> (sai kiểu).</p>
+            <p><strong>BVA 3 giá trị:</strong> <code>17, 18, 19, 59, 60, 61</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN E: CHECKLIST 3 MẸO -->
+    <section class="card">
+      <h2>E. Checklist 30 giây trước khi nộp giấy thi</h2>
+      <ul class="clean-list checklist">
+        <li><label><input type="checkbox"> Đã ghi rõ câu mở đầu giữ các trường còn lại hợp lệ khi test từng trường.</label></li>
+        <li><label><input type="checkbox"> Mỗi TC lỗi chỉ vi phạm <strong>đúng 1 điều kiện</strong> duy nhất.</label></li>
+        <li><label><input type="checkbox"> Số thập phân dùng bước biên <code>0.01</code> (không dùng <code>1</code>); chuỗi dài viết gọn kiểu <code>'a' × 64</code>.</label></li>
+        <li><label><input type="checkbox"> Đã rà đủ mọi tag <span class="tag tag-v">V</span> <span class="tag tag-x">X</span> <span class="tag tag-b">B</span> <span class="tag tag-d">D</span> xuất hiện trong bảng test case.</label></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      Tài liệu ôn thi tự luận Kiểm thử <strong>COMP269</strong> · <a href="index.html">Quay lại ngân hàng 345 câu trắc nghiệm</a>
+    </div>
+  </footer>
+
+  <script src="kiem-thu.js"></script>
+</body>
+</html>
